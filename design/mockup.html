@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Runlog — UI mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css" />
+<style>
+  :root {
+    --accent: #c8f31d;
+    --on-accent: #0a0a0a;
+    --radius: 18px;
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --body: "Inter", system-ui, sans-serif;
+  }
+  [data-theme="dark"] {
+    --page: #0b0b0b; --bg: #000; --surface: #121212; --surface-2: #1c1c1c;
+    --text: #fff; --muted: #8c8c8c; --line: #242424; --frame: #2a2a2a;
+  }
+  [data-theme="light"] {
+    --page: #e9e9e7; --bg: #fff; --surface: #f4f4f3; --surface-2: #eaeae8;
+    --text: #0a0a0a; --muted: #6e6e6e; --line: #e4e4e2; --frame: #d0d0cd;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--page); color: var(--text); font-family: var(--body); transition: background .3s, color .3s; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+  /* toolbar */
+  .bar { position: sticky; top: 0; z-index: 10; display: flex; flex-wrap: wrap; align-items: center; gap: 20px; padding: 16px 32px; background: color-mix(in srgb, var(--page) 88%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .brand { font-family: var(--display); font-weight: 800; font-size: 26px; letter-spacing: .5px; font-style: italic; }
+  .brand span { color: var(--accent); }
+  .bar .sub { color: var(--muted); font-size: 13px; }
+  .bar .spacer { flex: 1; }
+  .seg { display: inline-flex; background: var(--surface-2); border-radius: 999px; padding: 3px; }
+  .seg button { padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); }
+  .seg button.on { background: var(--text); color: var(--bg); }
+  .swatches { display: flex; gap: 8px; }
+  .sw { width: 24px; height: 24px; border-radius: 50%; border: 2px solid transparent; outline: 2px solid transparent; }
+  .sw.on { outline-color: var(--text); border-color: var(--page); }
+
+  /* gallery */
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 40px 28px; padding: 36px 32px 64px; max-width: 1500px; margin: 0 auto; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .label { font-size: 12px; color: var(--muted); letter-spacing: 1.5px; text-transform: uppercase; }
+  .label b { color: var(--text); font-weight: 600; }
+  .phone { width: 330px; height: 690px; border-radius: 44px; border: 8px solid var(--frame); background: var(--bg); overflow: hidden; position: relative; display: flex; flex-direction: column; transition: background .3s; }
+  .status { display: flex; justify-content: space-between; padding: 12px 24px 4px; font-size: 12px; font-weight: 600; flex-shrink: 0; }
+  .status i { font-size: 14px; margin-left: 3px; }
+  .scr { flex: 1; overflow-y: auto; padding: 8px 20px 96px; scrollbar-width: none; }
+  .scr::-webkit-scrollbar { display: none; }
+
+  /* type */
+  .h-xl { font-family: var(--display); font-weight: 800; font-size: 34px; line-height: 1; text-transform: uppercase; letter-spacing: .3px; }
+  .h-md { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .4px; }
+  .num-hero { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 104px; line-height: .9; letter-spacing: -1px; }
+  .num { font-family: var(--display); font-weight: 700; font-size: 24px; line-height: 1; }
+  .cap { font-size: 11px; color: var(--muted); letter-spacing: .3px; }
+  .eyebrow { font-size: 10px; font-weight: 600; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted); }
+  .muted { color: var(--muted); }
+  p { font-size: 13.5px; line-height: 1.55; }
+
+  /* bits */
+  .row { display: flex; align-items: center; gap: 10px; }
+  .between { display: flex; justify-content: space-between; align-items: center; }
+  .card { background: var(--surface); border-radius: var(--radius); padding: 14px 16px; }
+  .stack > * + * { margin-top: 12px; }
+  .chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 500; padding: 5px 10px; border-radius: 999px; background: var(--surface-2); }
+  .chip.acc { background: var(--accent); color: var(--on-accent); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .icon-btn { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--surface); font-size: 18px; }
+  .stats3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .stats3 > div { padding: 2px 0; }
+  .tabs-mini { display: flex; gap: 18px; border-bottom: 1px solid var(--line); }
+  .tabs-mini button { padding: 8px 0; font-size: 13px; font-weight: 600; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+  .tabs-mini button.on { color: var(--text); border-color: var(--text); }
+  .run { display: flex; gap: 14px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .run:last-child { border-bottom: 0; }
+  .run .badge { width: 44px; height: 44px; border-radius: 14px; background: var(--surface); display: grid; place-items: center; font-size: 20px; flex-shrink: 0; }
+  .wave { display: flex; align-items: center; gap: 2px; height: 28px; }
+  .wave span { width: 3px; border-radius: 2px; background: var(--muted); opacity: .45; }
+  .wave span.p { background: var(--accent); opacity: 1; }
+  .play { width: 40px; height: 40px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 18px; flex-shrink: 0; }
+  .coach { border-radius: var(--radius); padding: 14px 16px; background: var(--surface); position: relative; }
+  .coach .who { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .coach .av { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; font-size: 12px; }
+
+  /* tab bar */
+  .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 78px; padding: 0 14px 14px; display: flex; justify-content: space-around; align-items: center; background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); border-top: 1px solid var(--line); }
+  .tabbar button { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 10px; font-weight: 500; color: var(--muted); width: 54px; }
+  .tabbar button i { font-size: 22px; }
+  .tabbar button.on { color: var(--text); }
+  .tabbar .rec { width: 54px; height: 54px; border-radius: 50%; background: var(--accent); color: var(--on-accent); display: grid; place-items: center; margin-top: -26px; font-size: 26px; }
+
+  /* record screen */
+  .rec-screen { background: var(--accent); color: var(--on-accent); }
+  .rec-screen .scr { display: flex; flex-direction: column; align-items: center; padding-bottom: 28px; }
+  .rec-screen .ghost { background: color-mix(in srgb, var(--on-accent) 10%, transparent); }
+  .bars { display: flex; align-items: center; gap: 4px; height: 70px; }
+  .bars span { width: 5px; border-radius: 3px; background: var(--on-accent); animation: bob 1s ease-in-out infinite; }
+  @keyframes bob { 0%,100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+  .stop { width: 84px; height: 84px; border-radius: 50%; background: var(--on-accent); display: grid; place-items: center; }
+  .stop span { width: 26px; height: 26px; border-radius: 6px; background: var(--accent); }
+  .ring { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font-size: 22px; }
+
+  /* processing */
+  .step { display: flex; gap: 14px; align-items: flex-start; padding: 12px 0; }
+  .step .tick { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; flex-shrink: 0; background: var(--surface-2); color: var(--muted); }
+  .step.done .tick { background: var(--accent); color: var(--on-accent); }
+  .step.now .tick { border: 2px solid var(--accent); background: none; }
+  .step.now .tick::after { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); animation: pulse 1.1s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(.4); opacity: .4; } }
+  .type-line { height: 9px; border-radius: 5px; background: var(--surface-2); margin-top: 8px; }
+
+  /* insights */
+  .ring-big { --p: 72; width: 112px; height: 112px; border-radius: 50%; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--surface-2) 0); display: grid; place-items: center; flex-shrink: 0; }
+  .ring-big > div { width: 90px; height: 90px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; text-align: center; }
+  .chart { display: flex; align-items: flex-end; gap: 8px; height: 90px; }
+  .chart div { flex: 1; border-radius: 6px 6px 3px 3px; background: var(--surface-2); position: relative; }
+  .chart div.hi { background: var(--accent); }
+  .days { display: flex; gap: 8px; margin-top: 6px; }
+  .days span { flex: 1; text-align: center; font-size: 10px; color: var(--muted); }
+  .body-map { display: flex; gap: 14px; align-items: center; }
+  .body-map svg { flex-shrink: 0; }
+  .throwback { border-radius: var(--radius); padding: 18px; background: var(--text); color: var(--bg); }
+  .throwback .num-hero { font-size: 64px; }
+
+  /* share card */
+  .quote-card { border-radius: 22px; background: var(--accent); color: var(--on-accent); padding: 22px 20px; aspect-ratio: 4/5; display: flex; flex-direction: column; justify-content: space-between; }
+  .quote-card q { font-family: var(--display); font-weight: 800; font-style: italic; font-size: 42px; line-height: .95; text-transform: uppercase; quotes: "“" "”"; }
+
+  /* chat */
+  .bubble { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 13.5px; line-height: 1.5; }
+  .bubble.me { margin-left: auto; background: var(--text); color: var(--bg); border-bottom-right-radius: 6px; }
+  .bubble.ai { background: var(--surface); border-bottom-left-radius: 6px; }
+  .composer { position: absolute; left: 14px; right: 14px; bottom: 90px; display: flex; gap: 8px; align-items: center; background: var(--surface); border-radius: 999px; padding: 6px 6px 6px 16px; font-size: 13px; color: var(--muted); }
+  .composer .play { width: 34px; height: 34px; font-size: 16px; }
+
+  /* badges */
+  .badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .bdg { aspect-ratio: 1; border-radius: 16px; background: var(--surface); display: grid; place-items: center; font-size: 22px; position: relative; }
+  .bdg.got { background: var(--accent); color: var(--on-accent); }
+  .setting { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .setting:last-child { border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <div>
+    <div class="brand">RUN<span>LOG</span></div>
+    <div class="sub">UI mockup · talk about your run, get a log</div>
+  </div>
+  <div class="spacer"></div>
+  <div class="row"><span class="cap">Theme</span>
+    <div class="seg" data-theme-seg><button data-t="dark">Dark</button><button data-t="light">Light</button></div>
+  </div>
+  <div class="row"><span class="cap">Accent</span><div class="swatches" data-swatches></div></div>
+</div>
+
+<div class="gallery">
+
+  <!-- 1. LOG / HOME -->
+  <div class="slot">
+    <div class="label"><b>01</b> · Your log</div>
+    <div class="phone">
+      <div class="status"><span>7:42</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr stack">
+        <div class="between"><div class="h-xl">Activity</div><button class="icon-btn"><i class="ti ti-search"></i></button></div>
+        <div class="seg" style="width:100%;display:flex"><button style="flex:1">Week</button><button class="on" style="flex:1">Month</button><button style="flex:1">Year</button><button style="flex:1">All</button></div>
+        <div style="padding:10px 0 4px">
+          <div class="num-hero">42.6</div>
+          <div class="cap" style="font-size:13px;margin-top:4px">Kilometres in December</div>
+        </div>
+        <div class="stats3">
+          <div><div class="num">8</div><div class="cap">Runs</div></div>
+          <div><div class="num">5'41"</div><div class="cap">Avg pace</div></div>
+          <div><div class="num">4:02</div><div class="cap">Time</div></div>
+        </div>
+        <div class="card between" style="padding:12px 16px">
+          <div class="row"><i class="ti ti-flame" style="font-size:20px;color:var(--accent)"></i><div><div style="font-weight:600;font-size:13px">6 week streak</div><div class="cap">3 of 3 runs this week</div></div></div>
+          <div class="row" style="gap:5px"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        </div>
+        <div class="coach">
+          <div class="who"><div class="av"><i class="ti ti-sparkles"></i></div><span class="eyebrow" style="color:var(--text)">Coach note</span></div>
+          <p>That's the third time this month you've mentioned your left calf. Maybe keep Saturday easy.</p>
+        </div>
+        <div class="between" style="margin-top:20px"><div class="h-md">Recent</div><span class="cap">See all</span></div>
+        <div>
+          <div class="run"><div class="badge"><i class="ti ti-microphone"></i></div><div style="flex:1"><div style="font-weight:600;font-size:14px">Easy 5K by the river</div><div class="cap">Today · 2:14 voice log</div></div><div style="text-align:right"><div class="num" style="font-size:22px">5.12</div><div class="cap">km</div></div></div>
+          <div class="run"><div class="badge"><i class="ti ti-microphone"></i></div><div style="flex:1"><div style="font-weight:600;font-size:14px">Hill repeats</div><div class="cap">Wed · <span style="color:var(--accent)">left calf</span></div></div><div style="text-align:right"><div class="num" style="font-size:22px">7.30</div><div class="cap">km</div></div></div>
+          <div class="run"><div class="badge"><i class="ti ti-microphone"></i></div><div style="flex:1"><div style="font-weight:600;font-size:14px">Rainy long run</div><div class="cap">Sun · effort 7/10</div></div><div style="text-align:right"><div class="num" style="font-size:22px">14.0</div><div class="cap">km</div></div></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button class="on"><i class="ti ti-list-details"></i>Log</button>
+        <button><i class="ti ti-chart-line"></i>Insights</button>
+        <div class="rec"><i class="ti ti-microphone"></i></div>
+        <button><i class="ti ti-message-circle"></i>Ask</button>
+        <button><i class="ti ti-user"></i>You</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. RECORD -->
+  <div class="slot">
+    <div class="label"><b>02</b> · Record</div>
+    <div class="phone rec-screen">
+      <div class="status"><span>7:43</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr">
+        <div class="between" style="width:100%"><button class="ring ghost" style="width:36px;height:36px;font-size:18px"><i class="ti ti-x"></i></button><span class="eyebrow" style="color:inherit;opacity:.7">● Recording</span><span style="width:36px"></span></div>
+        <div style="margin-top:48px;text-align:center">
+          <div class="h-md" style="opacity:.7">Talk about your run</div>
+          <div class="num-hero" data-timer style="font-size:120px;margin-top:6px">01:27</div>
+        </div>
+        <div class="bars" style="margin-top:20px" data-bars></div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:30px">
+          <span class="chip ghost">How far?</span><span class="chip ghost">How did it feel?</span><span class="chip ghost">Any pain?</span><span class="chip ghost">Weather?</span>
+        </div>
+        <div style="flex:1"></div>
+        <div class="row" style="gap:28px">
+          <button class="ring ghost"><i class="ti ti-trash"></i></button>
+          <button class="stop"><span></span></button>
+          <button class="ring ghost"><i class="ti ti-player-pause"></i></button>
+        </div>
+        <div class="cap" style="color:inherit;opacity:.7;margin-top:12px">Tap to finish</div>
+        <button class="chip ghost" style="margin-top:14px;color:inherit;font-size:12px"><i class="ti ti-keyboard"></i> Type instead</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. PROCESSING -->
+  <div class="slot">
+    <div class="label"><b>03</b> · Writing your log</div>
+    <div class="phone">
+      <div class="status"><span>7:45</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr">
+        <div style="margin-top:60px" class="h-xl">Nice run.<br><span style="color:var(--accent)">Writing it up…</span></div>
+        <div style="margin-top:28px">
+          <div class="step done"><div class="tick"><i class="ti ti-check"></i></div><div><div style="font-weight:600;font-size:14px">Audio saved</div><div class="cap">2:14 · 2.1 MB</div></div></div>
+          <div class="step done"><div class="tick"><i class="ti ti-check"></i></div><div><div style="font-weight:600;font-size:14px">Transcribed</div><div class="cap">318 words</div></div></div>
+          <div class="step now"><div class="tick"></div><div><div style="font-weight:600;font-size:14px">Writing your log</div><div class="cap">Pulling out distance, pace, how you felt</div></div></div>
+          <div class="step"><div class="tick"><i class="ti ti-sparkles"></i></div><div><div style="font-weight:600;font-size:14px;color:var(--muted)">Coach is reading</div></div></div>
+        </div>
+        <div class="card" style="margin-top:26px">
+          <div class="eyebrow">You said</div>
+          <p style="margin-top:8px;font-family:var(--display);font-size:20px;font-weight:600;font-style:italic;line-height:1.15">“Legs were dead for the first two K, honestly, then something clicked by the bridge…”</p>
+          <div class="type-line" style="width:90%"></div><div class="type-line" style="width:70%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. RUN DETAIL -->
+  <div class="slot">
+    <div class="label"><b>04</b> · Run detail</div>
+    <div class="phone">
+      <div class="status"><span>7:46</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr stack">
+        <div class="between"><button class="icon-btn"><i class="ti ti-chevron-left"></i></button><div class="row" style="gap:8px"><button class="icon-btn"><i class="ti ti-edit"></i></button><button class="icon-btn"><i class="ti ti-share-2"></i></button></div></div>
+        <div>
+          <div class="cap">Thursday 3 Dec · 7:10 am · <i class="ti ti-cloud"></i> 9°</div>
+          <div class="h-xl" style="margin-top:6px">Easy 5K by the river</div>
+        </div>
+        <div><div class="num-hero" style="font-size:88px">5.12</div><div class="cap" style="font-size:13px">Kilometres</div></div>
+        <div class="stats3">
+          <div><div class="num">5'48"</div><div class="cap">Pace</div></div>
+          <div><div class="num">29:42</div><div class="cap">Time</div></div>
+          <div><div class="num">4<span class="muted" style="font-size:16px">/10</span></div><div class="cap">Effort</div></div>
+        </div>
+        <div class="card row" style="gap:12px">
+          <button class="play"><i class="ti ti-player-play"></i></button>
+          <div style="flex:1"><div class="wave" data-wave="34"></div></div>
+          <span class="cap">0:47</span>
+        </div>
+        <div class="tabs-mini" data-detail-tabs><button class="on" data-k="sum">Summary</button><button data-k="tr">Transcript</button></div>
+        <div data-pane="sum" class="stack">
+          <p>Legs felt heavy for the first 2 km, then loosened up near the bridge. Kept it conversational the whole way. Slight tightness in the left calf that faded by the end.</p>
+          <div class="row" style="flex-wrap:wrap;gap:6px"><span class="chip"><i class="ti ti-mood-smile"></i> Good</span><span class="chip">Easy</span><span class="chip acc">Left calf</span><span class="chip">Cool, dry</span></div>
+          <div class="coach">
+            <div class="who"><div class="av"><i class="ti ti-sparkles"></i></div><span class="eyebrow" style="color:var(--text)">Coach</span></div>
+            <p>Heavy legs early then a good finish is a classic sign you're recovering well. Calf has come up 3 times this month — worth a few minutes of stretching tonight.</p>
+          </div>
+        </div>
+        <div data-pane="tr" hidden>
+          <p class="muted" style="font-size:13px;line-height:1.7">“Okay so, run done. Five K, bit over five actually. Legs were dead for the first two K, honestly, then something clicked by the bridge and I just settled in. Kept it chatty, nothing crazy. Left calf was a bit tight again — same as Wednesday — but it went away by the end. Cold but dry, perfect really…”</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. INSIGHTS -->
+  <div class="slot">
+    <div class="label"><b>05</b> · Insights</div>
+    <div class="phone">
+      <div class="status"><span>8:02</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr stack">
+        <div class="h-xl">Insights</div>
+        <div class="throwback">
+          <div class="eyebrow" style="color:inherit;opacity:.6">On this day</div>
+          <div class="num-hero" style="margin-top:6px">1 YEAR AGO</div>
+          <p style="margin-top:8px;opacity:.75">“I genuinely don't think I'll ever run 10K.”</p>
+          <div class="row" style="margin-top:14px"><button class="play"><i class="ti ti-player-play"></i></button><span style="font-size:13px;font-weight:500">Hear your first run · 1:02</span></div>
+        </div>
+        <div class="card">
+          <div class="between"><div class="h-md">This week</div><span class="cap">18.4 km</span></div>
+          <div class="chart" style="margin-top:14px"><div style="height:45%"></div><div style="height:0%"></div><div class="hi" style="height:80%"></div><div style="height:0%"></div><div class="hi" style="height:55%"></div><div style="height:0%"></div><div class="hi" style="height:100%"></div></div>
+          <div class="days"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        </div>
+        <div class="card row" style="gap:16px">
+          <div class="ring-big" style="--p:72"><div><div><div class="num">72%</div><div class="cap">good days</div></div></div></div>
+          <div><div class="h-md">Mood</div><p class="muted" style="font-size:12.5px;margin-top:4px">You feel best on morning runs under 8 km.</p></div>
+        </div>
+        <div class="card body-map">
+          <svg width="64" height="120" viewBox="0 0 64 120" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"><circle cx="32" cy="12" r="8"/><path d="M32 22v40M32 30l-16 18M32 30l16 18M32 62l-10 50M32 62l10 50"/></g><circle cx="23" cy="94" r="6" fill="var(--accent)"/><circle cx="40" cy="78" r="4" fill="var(--accent)" fill-opacity=".45"/></svg>
+          <div><div class="h-md">Aches</div><div style="margin-top:6px;font-size:13px"><b>Left calf</b> <span class="muted">· 3× this month</span></div><div style="font-size:13px"><b>Right knee</b> <span class="muted">· once, Nov</span></div></div>
+        </div>
+        <div class="card between" style="background:var(--accent);color:var(--on-accent)">
+          <div><div class="eyebrow" style="color:inherit;opacity:.7">Coming 31 Dec</div><div class="h-md" style="font-size:24px">Your 2026 Wrapped</div></div>
+          <i class="ti ti-gift" style="font-size:28px"></i>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button><i class="ti ti-list-details"></i>Log</button>
+        <button class="on"><i class="ti ti-chart-line"></i>Insights</button>
+        <div class="rec"><i class="ti ti-microphone"></i></div>
+        <button><i class="ti ti-message-circle"></i>Ask</button>
+        <button><i class="ti ti-user"></i>You</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ASK YOUR LOG -->
+  <div class="slot">
+    <div class="label"><b>06</b> · Ask your log</div>
+    <div class="phone">
+      <div class="status"><span>8:05</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr stack">
+        <div class="h-xl">Ask</div>
+        <p class="muted">Ask anything about your runs.</p>
+        <div class="row" style="flex-wrap:wrap;gap:6px"><span class="chip">When did my knee last hurt?</span><span class="chip">Best run this month?</span></div>
+        <div class="bubble me" style="margin-top:20px">How was I feeling before my last 10K?</div>
+        <div class="bubble ai">Nervous but ready. Two days before, you said: <i>“Legs feel fresh, head's the problem.”</i> You ran it in <b>54:10</b>, and afterwards called it “the best I've ever paced anything.”</div>
+        <div class="bubble ai" style="padding:10px 12px"><div class="row"><button class="play" style="width:30px;height:30px;font-size:14px"><i class="ti ti-player-play"></i></button><div class="wave" data-wave="20" style="height:22px"></div><span class="cap">0:38</span></div></div>
+        <div class="bubble me">Am I getting faster?</div>
+        <div class="bubble ai">Yes. Easy pace is down from <b>6'12"</b> to <b>5'48"</b> since September.</div>
+      </div>
+      <div class="composer">Ask your log…<span style="flex:1"></span><button class="play"><i class="ti ti-microphone"></i></button></div>
+      <div class="tabbar">
+        <button><i class="ti ti-list-details"></i>Log</button>
+        <button><i class="ti ti-chart-line"></i>Insights</button>
+        <div class="rec"><i class="ti ti-microphone"></i></div>
+        <button class="on"><i class="ti ti-message-circle"></i>Ask</button>
+        <button><i class="ti ti-user"></i>You</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. SHARE CARD -->
+  <div class="slot">
+    <div class="label"><b>07</b> · Share a quote</div>
+    <div class="phone">
+      <div class="status"><span>7:48</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr stack">
+        <div class="between"><button class="icon-btn"><i class="ti ti-x"></i></button><div class="h-md">Share</div><span style="width:36px"></span></div>
+        <div class="quote-card">
+          <div class="between"><span style="font-family:var(--display);font-weight:800;font-style:italic;font-size:18px">RUNLOG</span><span style="font-size:11px;font-weight:600">3 DEC</span></div>
+          <q>Mile 4 was a war crime.</q>
+          <div class="between" style="align-items:flex-end"><div><div class="num" style="font-size:34px">7.30<span style="font-size:16px"> KM</span></div><div style="font-size:11px;font-weight:600;opacity:.7">HILL REPEATS · 5'21"/KM</div></div><i class="ti ti-microphone" style="font-size:22px"></i></div>
+        </div>
+        <div class="row" style="justify-content:center;gap:8px"><span class="sw on" style="background:var(--accent);width:22px;height:22px"></span><span class="sw" style="background:var(--text);width:22px;height:22px"></span><span class="sw" style="background:var(--surface-2);width:22px;height:22px"></span></div>
+        <div class="row" style="gap:10px;margin-top:6px">
+          <button class="card" style="flex:1;text-align:center;font-weight:600;font-size:13px"><i class="ti ti-brand-instagram"></i> Story</button>
+          <button class="card" style="flex:1;text-align:center;font-weight:600;font-size:13px"><i class="ti ti-download"></i> Save</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 8. YOU / SETTINGS -->
+  <div class="slot">
+    <div class="label"><b>08</b> · You</div>
+    <div class="phone">
+      <div class="status"><span>8:10</span><span><i class="ti ti-antenna-bars-5"></i><i class="ti ti-wifi"></i><i class="ti ti-battery-3"></i></span></div>
+      <div class="scr stack">
+        <div class="row" style="gap:14px">
+          <div style="width:56px;height:56px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;font-size:24px"><i class="ti ti-user"></i></div>
+          <div><div class="h-xl" style="font-size:28px">Your name</div><div class="cap">Running since March 2025</div></div>
+        </div>
+        <div class="stats3 card">
+          <div><div class="num">612</div><div class="cap">Total km</div></div>
+          <div><div class="num">94</div><div class="cap">Voice logs</div></div>
+          <div><div class="num">6 wk</div><div class="cap">Streak</div></div>
+        </div>
+        <div class="between" style="margin-top:18px"><div class="h-md">Achievements</div><span class="cap">9 / 24</span></div>
+        <div class="badges">
+          <div class="bdg got" title="First 10K"><i class="ti ti-trophy"></i></div>
+          <div class="bdg got" title="Rain runner"><i class="ti ti-cloud-rain"></i></div>
+          <div class="bdg got" title="Early bird"><i class="ti ti-sunrise"></i></div>
+          <div class="bdg" title="Said 'never again' 5 times"><i class="ti ti-lock" style="color:var(--muted)"></i></div>
+        </div>
+        <p class="cap" style="text-align:center">Rain runner · logged 5 runs in the rain</p>
+        <div class="h-md" style="margin-top:18px">Appearance</div>
+        <div class="card" style="padding:4px 16px">
+          <div class="setting"><span>Theme</span><div class="seg" data-theme-seg><button data-t="dark">Dark</button><button data-t="light">Light</button></div></div>
+          <div class="setting"><span>Accent</span><div class="swatches" data-swatches></div></div>
+          <div class="setting"><span>Coach replies</span><span class="chip acc">On</span></div>
+          <div class="setting"><span>Daily nudge</span><span class="muted" style="font-size:13px">After 7 am run</span></div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <button><i class="ti ti-list-details"></i>Log</button>
+        <button><i class="ti ti-chart-line"></i>Insights</button>
+        <div class="rec"><i class="ti ti-microphone"></i></div>
+        <button><i class="ti ti-message-circle"></i>Ask</button>
+        <button class="on"><i class="ti ti-user"></i>You</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  const ACCENTS = { Volt: "#c8f31d", Ember: "#ff5b1f", Electric: "#2f6bff", Flamingo: "#ff4f9a", Violet: "#8b5cf6", Mint: "#2ee6a6" };
+  const root = document.documentElement;
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  function onColor(hex) {
+    const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 150 ? "#0a0a0a" : "#ffffff";
+  }
+  function setAccent(name) {
+    const hex = ACCENTS[name] || ACCENTS.Volt;
+    root.style.setProperty("--accent", hex);
+    root.style.setProperty("--on-accent", onColor(hex));
+    document.querySelectorAll(".sw[data-a]").forEach(s => s.classList.toggle("on", s.dataset.a === name));
+    store.set("runlog-accent", name);
+  }
+  function setTheme(t) {
+    root.dataset.theme = t;
+    document.querySelectorAll("[data-theme-seg] button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+    store.set("runlog-theme", t);
+  }
+
+  document.querySelectorAll("[data-swatches]").forEach(box => {
+    Object.entries(ACCENTS).forEach(([name, hex]) => {
+      const b = document.createElement("button");
+      b.className = "sw"; b.dataset.a = name; b.title = name; b.style.background = hex;
+      b.setAttribute("aria-label", name + " accent");
+      b.onclick = () => setAccent(name);
+      box.appendChild(b);
+    });
+  });
+  document.querySelectorAll("[data-theme-seg] button").forEach(b => b.onclick = () => setTheme(b.dataset.t));
+
+  // waveforms
+  document.querySelectorAll("[data-wave]").forEach(w => {
+    const n = +w.dataset.wave;
+    for (let i = 0; i < n; i++) {
+      const s = document.createElement("span");
+      s.style.height = (20 + Math.abs(Math.sin(i * 1.7) * 60) + (i % 3) * 8) + "%";
+      if (i < n * 0.35) s.className = "p";
+      w.appendChild(s);
+    }
+  });
+  const bars = document.querySelector("[data-bars]");
+  for (let i = 0; i < 18; i++) {
+    const s = document.createElement("span");
+    s.style.height = (30 + Math.abs(Math.sin(i * 1.3)) * 70) + "%";
+    s.style.animationDelay = (i * 0.07) + "s";
+    bars.appendChild(s);
+  }
+
+  // record timer
+  let secs = 87;
+  const timer = document.querySelector("[data-timer]");
+  setInterval(() => { secs++; timer.textContent = String(Math.floor(secs / 60)).padStart(2, "0") + ":" + String(secs % 60).padStart(2, "0"); }, 1000);
+
+  // summary / transcript tabs
+  document.querySelectorAll("[data-detail-tabs] button").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-detail-tabs] button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll("[data-pane]").forEach(p => p.hidden = p.dataset.pane !== b.dataset.k);
+  });
+
+  setTheme(store.get("runlog-theme") || "dark");
+  setAccent(store.get("runlog-accent") || "Volt");
+</script>
+</body>
+</html>

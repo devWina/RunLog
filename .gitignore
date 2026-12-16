@@ -1,0 +1,12 @@
+# secrets
+.env
+.env*.local
+*passwords*
+
+# supabase local files
+supabase/.temp/
+
+# later, for Next.js
+node_modules/
+.next/
+.vercel/
